@@ -5,7 +5,8 @@ import type { ResearchAreaSlug } from "@/data/research-areas";
 // `applyEmail` defaults to the lab email in data/site-settings.ts.
 // Openings hide themselves once their `deadline` has passed, and show
 // "Closes in N days" in the last two weeks — no need to remove them by hand.
-// No openings from the client yet, so the page invites open applications.
+// The one opening below is a sample to show the layout — replace it with the
+// client's real openings, or empty the array to show "no open positions".
 
 export interface Opening {
   title: string;
@@ -20,7 +21,27 @@ export interface Opening {
   applyEmail?: string;
 }
 
-const openings: Opening[] = [];
+const openings: Opening[] = [
+  {
+    title: "PhD Position — Electric Propulsion",
+    type: "PhD Position",
+    area: "space-propulsion",
+    summary: "PhD position researching electrospray and field-emission electric propulsion for small satellites.",
+    postedDate: "2026-12-20",
+    deadline: "2027-03-31",
+    duration: "4–5 years",
+    responsibilities: [
+      "Design and test electrospray emitters and thruster prototypes",
+      "Model emission and array performance alongside the experiments",
+      "Publish and present the results at international conferences",
+    ],
+    requirements: [
+      "Master's degree in aerospace, mechanical or electrical engineering, or physics",
+      "Interest in experimental work and plasma physics",
+      "Admission through the IIT Madras PhD programme",
+    ],
+  },
+];
 
 // Days from today until `deadline` (0 = closes today, negative = closed).
 // `today` is "YYYY-MM-DD", the same form as the dates above.
