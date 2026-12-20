@@ -103,7 +103,7 @@ export const siteSettings = {
     ],
     links: [
       { href: "/research#space-propulsion", label: "Space propulsion research" },
-      { href: "/insights/blog/how-do-you-steer-a-satellite-the-size-of-a-shoebox", label: "Read the story" },
+      { href: "/publications?area=space-propulsion", label: "Read the papers" },
     ],
   },
   contact: {

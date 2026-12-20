@@ -5,7 +5,7 @@ import type { ResearchAreaSlug } from "@/data/research-areas";
 // `applyEmail` defaults to the lab email in data/site-settings.ts.
 // Openings hide themselves once their `deadline` has passed, and show
 // "Closes in N days" in the last two weeks — no need to remove them by hand.
-// The entries below are placeholders until the client sends real openings.
+// No openings from the client yet, so the page invites open applications.
 
 export interface Opening {
   title: string;
@@ -20,57 +20,7 @@ export interface Opening {
   applyEmail?: string;
 }
 
-const openings: Opening[] = [
-  {
-    title: "PhD Position — Electric Propulsion",
-    type: "PhD Position",
-    area: "space-propulsion",
-    summary:
-      "Fully funded PhD position researching electrospray and field-emission electric propulsion for small satellites.",
-    postedDate: "2026-08-01",
-    deadline: "2027-01-31",
-    duration: "4–5 years",
-    responsibilities: [
-      "Design and test electrospray emitters in the vacuum facility",
-      "Measure thrust and characterise the plume",
-      "Publish and present the results at international conferences",
-    ],
-    requirements: [
-      "Master's degree in aerospace, mechanical or electrical engineering, or physics",
-      "Interest in experimental work and plasma physics",
-      "Admission through the IIT Madras PhD programme",
-    ],
-  },
-  {
-    title: "Postdoctoral Researcher — Sustainable Aviation Fuels",
-    type: "Postdoc",
-    area: "clean-energy",
-    summary: "Postdoctoral appointment studying the combustion characteristics of biofuel and SAF blends.",
-    postedDate: "2026-07-15",
-    duration: "1–2 years",
-    responsibilities: [
-      "Lead ignition and flame-stability experiments on fuel blends",
-      "Mentor PhD scholars working on combustion diagnostics",
-    ],
-    requirements: [
-      "PhD in combustion, propulsion or a related field",
-      "Experience with optical or laser diagnostics",
-    ],
-  },
-  {
-    title: "Summer Research Intern",
-    type: "Intern",
-    area: "plasma-technologies",
-    summary: "Eight-week internship supporting plasma diagnostics experiments and data analysis.",
-    postedDate: "2026-06-20",
-    deadline: "2027-03-31",
-    duration: "8 weeks, May–July",
-    requirements: [
-      "Undergraduate in engineering or physics, in 2nd or 3rd year",
-      "Basic Python or MATLAB for data analysis",
-    ],
-  },
-];
+const openings: Opening[] = [];
 
 // Days from today until `deadline` (0 = closes today, negative = closed).
 // `today` is "YYYY-MM-DD", the same form as the dates above.
@@ -103,19 +53,8 @@ export const applicationSteps = [
 
 // Quotes from current members, shown under the openings. `name` is exactly as
 // in data/people.ts, so the quote shows their photo and links to their profile.
-// Placeholders until the client sends real quotes.
-export const testimonials = [
-  {
-    quote:
-      "You get your hands on real hardware from the first month — designing a rig, running it in the vacuum chamber, and seeing your own results in a paper.",
-    name: "Punya Malaiya Jain",
-  },
-  {
-    quote:
-      "The group is small enough that you work directly with the Group Head, and everyone helps on each other's test days.",
-    name: "Jay Shiv Dixit",
-  },
-];
+// Hidden while empty: add real quotes from members here.
+export const testimonials: { quote: string; name: string }[] = [];
 
 // Questions prospective students ask most, shown beside the quotes.
 // Draft answers — confirm with the client before launch.
