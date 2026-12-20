@@ -2,8 +2,8 @@ import type { ResearchAreaSlug } from "@/data/research-areas";
 
 // Publications, patents and funded projects shown on the Publications page;
 // each member's publications also appear in their Lab Members profile popup.
-// Sources: the Group Head's CV, plus two accepted abstracts from Jay Shiv
-// Dixit's bio. Journal DOIs are checked against Crossref.
+// Sources: the Group Head's CV, two accepted abstracts from Jay Shiv Dixit's
+// bio, and Punya Malaiya Jain's IAC 2026 paper. Journal DOIs are checked against Crossref.
 //
 // Most recent first within each type. Write lab members' names exactly as in
 // data/people.ts so they link to their profiles. `areas` drives the research
@@ -30,8 +30,9 @@ export interface Publication {
   pdf?: string; // e.g. "/publications/kumar-2023.pdf", only if the publisher allows sharing
   abstract?: string; // shown behind an "Abstract" toggle
   // Shown as a card under "Selected publications": a one-line plain-English
-  // summary and a 16:9 image from /public.
-  featured?: { summary: string; image: string; imageAlt: string };
+  // summary and an optional 16:9 image from /public (without one, the card
+  // shows a document icon).
+  featured?: { summary: string; image?: string; imageAlt?: string };
 }
 
 // Highlighted in every author list.
@@ -69,11 +70,9 @@ export const publications: Publication[] = [
     doi: "10.1063/5.0184472",
     abstract:
       "Electrospray thrusters employ ionization in the liquid phase to produce and propel streams of molecular ions or highly charged droplets at significant velocities. In this study, we developed a novel annular slit-type emitter for electrospray and investigated its operational modes under varying applied potentials in both open atmosphere and vacuum conditions. To assess the performance of the annular slit-type emitter in comparison to the conventional capillary-type emitter, benchtop electrospray experiments were conducted using water and glycerin as working fluids for both emitter types. The study examined the formation of the Taylor cone, cone-to-jet transition, stable jet, whipping jet, and multi-jet, along with their dependence on fluid viscosity and electric potential for both emitter designs. Clear distinctions in hydrodynamic mode, drop-to-cone mode, and cone-to-jet transition mode were observed between the two emitters. As the electric potential increased, the capillary-type emitter exhibited a whipping and pulsating water jet, while glycerin displayed a steady tilted jet. In contrast, the annular slit-type emitter demonstrated a pulsating water jet followed by a distinctive dripping mode at higher electric potentials, while glycerin formed multiple steady jets around the annular slit. Notably, the annular slit-type emitter, when subjected to an 18.5 kV potential, produced seven electrospray jets for glycerin, a phenomenon attributed to the novel design of the emitter and the viscosity of glycerin enabling the generation of multiple cone-jets at a specific electrostatic potential around the slit peripheral meniscus. Vacuum chamber tests of the annular-type emitter using liquid indium as an ion source at 1 × 10⁻⁵ Torr revealed an ion-current density of 0.3 mA/mm, resulting in a thrust of 290 μN.",
-    // SAMPLE image — replace with a figure from the paper.
+    // No image: the client hasn't sent a figure from this paper.
     featured: {
       summary: "A ring-shaped emitter that forms several electrospray jets at once — seven from a single emitter — reaching 290 μN of thrust with liquid indium in vacuum.",
-      image: "/research/ion-thruster.jpg",
-      imageAlt: "An electric thruster firing in a vacuum chamber",
     },
   },
   {
@@ -86,14 +85,7 @@ export const publications: Publication[] = [
     type: "Journal",
     areas: ["space-propulsion"],
     doi: "10.1016/j.actaastro.2023.01.026",
-    // SAMPLE abstract and summary — replace with the published abstract.
-    abstract:
-      "Electrospray thrusters produce thrust by extracting ions and charged droplets from a liquid meniscus held at high voltage. The transition from a stable Taylor cone to an emitting jet governs how steadily and efficiently such a thruster operates. This work examines the cone-to-jet transition region and discusses why understanding it matters for the design of precise, efficient electrospray propulsion.",
-    featured: {
-      summary: "Why the moment a liquid cone starts emitting a jet matters for steady, precise electrospray thrust — the physics behind the group's thruster designs.",
-      image: "/media/electrospray-satellite.jpg",
-      imageAlt: "A CubeSat carrying the group's multi-array electrospray thruster",
-    },
+    // Add `abstract` once the client sends it (Crossref doesn't carry it).
   },
   {
     title: "Effects of microwave radiation on laser induced plasma ignition of n-butane/air mixture under atmospheric conditions",
@@ -106,13 +98,12 @@ export const publications: Publication[] = [
     type: "Journal",
     areas: ["plasma-technologies"],
     doi: "10.1016/j.proci.2020.06.294",
-    // SAMPLE abstract, summary and image — replace with the published abstract.
-    abstract:
-      "Laser-induced plasma can ignite fuel–air mixtures precisely, but the size and lifetime of the initial plasma kernel limit its effectiveness. This study examines how adding microwave radiation to a laser-induced plasma affects the ignition of n-butane/air mixtures under atmospheric conditions.",
+    // Add `abstract` once the client sends it (Crossref doesn't carry it).
+    // Image: a frame from the client's microwave and laser plasma slides.
     featured: {
       summary: "Adding microwave energy to a laser spark to change how — and how reliably — a fuel–air mixture ignites.",
-      image: "/research/microwave-plasma.jpg",
-      imageAlt: "Glowing filaments of a microwave-driven plasma",
+      image: "/research/microwave-laser-plasma-frame-2.jpg",
+      imageAlt: "A laser-induced plasma kernel glowing as a microwave pulse couples into it",
     },
   },
   {
@@ -343,6 +334,25 @@ export const publications: Publication[] = [
   },
 
   // Posters
+  {
+    // From the paper's PDF (Lab Members/Punya Jain/My_Research_Papers), paper
+    // IAC-26-C4.IP.33.x111792. The PDF is © IAF, so it isn't linked here.
+    title: "Multiphysics modeling and optimization of electrospray arrays",
+    authors: ["Punya Malaiya Jain", "Gyandeep", PK],
+    venue: "77th International Astronautical Congress (IAC 2026), Interactive Presentation session",
+    location: "Antalya, Türkiye",
+    date: "5–9 October 2026",
+    year: 2026,
+    type: "Poster",
+    areas: ["space-propulsion"],
+    abstract:
+      "Multi-emitter electrospray arrays achieve specific impulse of more than 3000 s, yet array-level thrust and efficiency remain 30–45% below naive N-times-one-emitter scaling. This array-efficiency paradox has historically been treated empirically. This paper presents a coupled multi-physics framework that explains efficiency drop occurs due to interacting electrostatic shielding between neighboring needles, mesoscale heating effects, and temperature-dependent conductivity, and uses that framework to optimize packing and propellant choices without hardware iteration. The model has three layers. At the nanoscale, leaky-dielectric emission is computed from a jet-neck interface (bulk plus surface currents) with Gañán-Calvo geometric scales. At the mesoscale, neck dissipation raises local temperature and therefore conductivity changes. At the macroscale, a reduced array model plus a three-dimensional Laplace solver capture neighbor shielding effects, edge effects for the needles present at the boundary, and pitch-dependent variation for square, hexagonal, and circular array geometry. Emission and heating results are checked against published capillary, cone-jet, and dissipation data; array shielding is checked against interacting-emitter measurements from the literature. A laboratory 10 × 10 capillary-needle array is tested with water and ethanol, and a fused-filament 5 × 5 PLA array with a 25 vol% ethanol mixture, to observe dripping, Taylor cone-jet, and multi-jet modes. Dense-array thrust coupling efficiency falls into the 55–65% literature band for tightly packed emitters. Inter-emitter thermal–electric coupling contributes a pitch and liquid-dependent fraction of the efficiency loss, of order 15–30% at dense packing. A parametric sweep shows that hexagonal packing reduces area footprint relative to a square grid at a 90% coupling-efficiency floor, and that at a fixed 100-emitter point EMI-BF4 can be better than EMI-Im on array thrust density.",
+    featured: {
+      summary: "Why packing many electrospray emitters together costs efficiency — and a model that picks the packing and propellant to get the most thrust from an array.",
+      image: "/research/electrospray-thruster-render.jpg",
+      imageAlt: "Render of the group's multi-needle electrospray thruster array",
+    },
+  },
   {
     title: "Advancing fuel-flexible combustion technology: hybrid pintle injector for carbon neutrality",
     authors: ["Jay Shiv Dixit", "Satender Singh", PK, "T. M. Muruganandam"],

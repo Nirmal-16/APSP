@@ -69,6 +69,7 @@ export const gallery: GalleryAlbum[] = [
     ],
     areas: ["space-propulsion"],
     people: ["Punya Malaiya Jain"],
+    publication: "Multiphysics modeling and optimization of electrospray arrays",
     featured: true,
   },
   {

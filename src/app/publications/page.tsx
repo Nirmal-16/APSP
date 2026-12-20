@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Award, Landmark } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, FileText, Landmark } from "lucide-react";
 import {
   fundedProjects,
   groupHeadName,
@@ -48,14 +48,23 @@ function FeaturedCard({ pub }: { pub: (typeof featured)[number] }) {
   const url = publicationUrl(pub);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface transition-colors hover:border-primary/50">
-      <div className="relative aspect-video border-b border-border">
-        <Image
-          src={pub.featured.image}
-          alt={pub.featured.imageAlt}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+      {/* Same frame with or without an image, so the cards line up. */}
+      <div className="relative aspect-video overflow-hidden border-b border-border bg-surface-hover">
+        {pub.featured.image ? (
+          <Image
+            src={pub.featured.image}
+            alt={pub.featured.imageAlt ?? ""}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/15 via-transparent to-accent/15">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-background/70 text-accent backdrop-blur-sm">
+              <FileText className="h-7 w-7" />
+            </span>
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className={`inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest ${typeStyle[pub.type].text}`}>
