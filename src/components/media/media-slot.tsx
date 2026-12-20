@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { Media, ModelKey } from "@/data/media";
+import { FittedImage } from "@/components/media/fitted-image";
 
 // Each model is its own chunk, so a page only downloads the one it shows.
 const loading = () => <div className="h-full w-full animate-pulse bg-surface" />;
@@ -20,8 +21,17 @@ export function ModelCanvas({ model }: { model: ModelKey }) {
 }
 
 // Renders a Media entry as a framed figure. Pass `className` to
-// change the frame's aspect ratio or size.
-export function MediaSlot({ media, className = "aspect-[4/3]" }: { media: Media; className?: string }) {
+// change the frame's aspect ratio or size. `fit="contain"` shows the whole
+// image or video, whatever its shape, instead of filling the frame.
+export function MediaSlot({
+  media,
+  className = "aspect-[4/3]",
+  fit = "cover",
+}: Readonly<{
+  media: Media;
+  className?: string;
+  fit?: "cover" | "contain";
+}>) {
   const Model = media.type === "model" ? models[media.model] : null;
 
   return (
@@ -31,9 +41,12 @@ export function MediaSlot({ media, className = "aspect-[4/3]" }: { media: Media;
           <Model />
         </div>
       )}
-      {media.type === "image" && (
-        <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-      )}
+      {media.type === "image" &&
+        (fit === "contain" ? (
+          <FittedImage src={media.src} alt={media.alt} sizes="(min-width: 1024px) 50vw, 100vw" />
+        ) : (
+          <Image src={media.src} alt={media.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        ))}
       {media.type === "video" && (
         <video
           src={media.src}
@@ -43,7 +56,7 @@ export function MediaSlot({ media, className = "aspect-[4/3]" }: { media: Media;
           loop
           playsInline
           aria-label={media.caption}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full ${fit === "contain" ? "bg-black object-contain" : "object-cover"}`}
         />
       )}
       {/* Overlaid so the caption never changes the frame's outer size —

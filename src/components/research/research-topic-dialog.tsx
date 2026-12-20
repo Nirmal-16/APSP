@@ -1,6 +1,9 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
+import type { Media } from "@/data/media";
 import type { ResearchArea } from "@/data/research-areas";
 import { MediaSlot } from "@/components/media/media-slot";
 import { ResearchVisual } from "@/components/research/research-visual";
@@ -12,6 +15,55 @@ type Props = {
   onSelect: (i: number) => void;
   onClose: () => void;
 };
+
+// Picture and file for a thumbnail: a photo itself, or a video's poster.
+function thumbnailOf(item: Media) {
+  if (item.type === "image") return { src: item.src, id: item.src };
+  if (item.type === "video") return { src: item.poster, id: item.src };
+  return { src: undefined, id: item.model };
+}
+
+// A topic's photos and videos: the selected one large, the rest as thumbnails
+// below. Everything is shown whole, so portrait photos and charts aren't cropped.
+function TopicMedia({ items }: Readonly<{ items: Media[] }>) {
+  const [shown, setShown] = useState(0);
+
+  return (
+    <div>
+      <MediaSlot key={shown} media={items[shown]} className="aspect-video" fit="contain" />
+      {items.length > 1 && (
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label="More photos and videos">
+          {items.map((item, i) => {
+            const thumb = thumbnailOf(item);
+            const label = item.caption ?? (item.type === "image" ? item.alt : `Video ${i + 1}`);
+            return (
+              <li key={thumb.id}>
+                <button
+                  type="button"
+                  onClick={() => setShown(i)}
+                  aria-label={label}
+                  aria-current={i === shown}
+                  className={`relative block h-14 w-20 overflow-hidden rounded-xl border bg-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-16 sm:w-24 ${
+                    i === shown ? "border-primary" : "border-border opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  {thumb.src && <Image src={thumb.src} alt="" fill sizes="96px" className="object-cover" />}
+                  {item.type === "video" && (
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white">
+                        <Play className="h-3 w-3 fill-current" />
+                      </span>
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 const navClass =
   "inline-flex min-w-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary";
@@ -45,9 +97,9 @@ export function ResearchTopicDialog({ area, active, dialogRef, onSelect, onClose
             <X className="h-4 w-4" />
           </button>
 
-          {/* The key restarts a video when moving between topics. */}
+          {/* The key resets the media (and restarts a video) when moving between topics. */}
           {topic.media ? (
-            <MediaSlot key={topic.name} media={topic.media} className="aspect-video" />
+            <TopicMedia key={topic.name} items={[topic.media, ...(topic.gallery ?? [])]} />
           ) : (
             <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-surface">
               <div className="absolute inset-0">

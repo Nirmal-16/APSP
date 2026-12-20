@@ -16,6 +16,7 @@ export const roleOrder = [
   "Postdoctoral Researcher",
   "PhD Scholar",
   "MS / MTech Scholar",
+  "Junior Research Fellow",
   "Dual Degree Student",
   "BTech Student",
   "Research Intern",
@@ -99,6 +100,7 @@ export const people: Person[] = [
     role: "PhD Scholar",
     focus: "Plasma-assisted combustion for stable lean burning",
     areas: ["plasma-technologies"],
+    photo: "/people/manisha-patel-hm.jpg",
     bio: "Manisha Patel HM is a Direct PhD scholar researching combustion and plasma-assisted combustion, with a focus on using plasma to improve the stability of lean combustion. Before the PhD, Manisha worked as a Junior Research Fellow on the propagation of total pressure distortion in internal flows, gaining experience in experimental research and flow measurement. Outside research: novels, sitcoms, cooking and singing.",
   },
   {
@@ -126,5 +128,22 @@ export const people: Person[] = [
     email: "ae23b038@smail.iitm.ac.in",
     website: "https://punya-personal-site.vercel.app/",
     bio: "Punya Malaiya Jain is a Dual Degree student in Aerospace Engineering at IIT Madras, developing a multi-array electrospray propulsion system for small satellites. The work combines physics-based models with experimental prototypes that let small satellites control their attitude, manoeuvre and change orbit. Punya presented this work as a poster at the 77th International Astronautical Congress (IAC 2026), and is also interested in AI, robotics and building startups.",
+  },
+  {
+    name: "Damuluri Suraj Bharajathya",
+    role: "Junior Research Fellow",
+    focus: "Particle-in-Cell simulation of electrospray thrusters",
+    areas: ["space-propulsion"],
+    photo: "/people/damuluri-suraj-bharajathya.jpg",
+    bio: "Damuluri Suraj Bharajathya is a Junior Research Fellow at IIT Madras working on the numerical study of electrospray thrusters: implementing a fragmentation module and validating the experimental physics in picFoam using the Particle-in-Cell method. Suraj also assists with experiments on electrospray and FEEP systems. Earlier research covered the numerical analysis of a Radio Frequency (RF) Helicon Plasma thruster prototype, evaluating the power deposited into the plasma with VSim, along with some hands-on experience with vacuum systems. Outside research: guitar, chess and YouTube.",
+  },
+  {
+    name: "Thanishka S",
+    role: "Research Intern",
+    focus: "Swirl combustion with a hydrogen pintle injector",
+    areas: ["clean-energy"],
+    affiliation: "VIT Bhopal University",
+    photo: "/people/thanishka-s.jpg",
+    bio: "Thanishka S is a final-year B.Tech student in Aerospace Engineering at VIT Bhopal University, working as a Research Intern on the lab's swirl combustion project, an experimental study using a hydrogen (H2) pintle injector, relevant to propulsion and thermal flow behaviour. Thanishka's background is in computational fluid dynamics and aerodynamics, running CFD simulations in OpenFOAM from mesh generation to ParaView post-processing, with a working knowledge of the numerical methods behind finite-volume solvers. Thanishka uses Fusion 360 for CAD, STK for mission and orbital analysis, and Python and Excel for data analysis, and previously interned at SUXUS Sdn Bhd with Universiti Putra Malaysia on UAV systems, building and testing an autonomous quadcopter.",
   },
 ];

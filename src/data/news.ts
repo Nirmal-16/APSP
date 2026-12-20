@@ -2,7 +2,8 @@
 // them newest first. Optional image: put it in /public/news and set e.g.
 // "/news/grant.jpg" — any size works. Optional `link` points to more detail,
 // on this site ("/gallery?album=…") or elsewhere ("https://…").
-// The entries below are placeholders until the client sends real news.
+// The entries below come from the client's material: the conference photos
+// (see data/gallery.ts) and the accepted papers in data/publications.ts.
 
 export const newsCategories = ["Announcement", "Award", "Grant", "Publication", "Event", "Milestone"] as const;
 
@@ -20,59 +21,39 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   {
-    headline: "Group awarded research grant for electric propulsion testbed",
+    headline: "Hybrid pintle injector paper at the 6th National Aerospace Propulsion Conference",
     description:
-      "The grant funds a vacuum test facility for electrospray and FEEP thruster experiments, including a thrust stand and plume diagnostics.",
-    category: "Grant",
-    date: "2026-06-01",
-    image: "/research/ion-thruster.jpg",
-    imageAlt: "Ion thruster glowing blue inside a vacuum chamber",
-  },
-  {
-    headline: "Electrospray thruster paper published",
-    description:
-      "A novel annular slit-type emitter for multi-jet electrospray propulsion, developed in the lab, is now published.",
-    category: "Publication",
-    date: "2026-05-12",
-    link: { href: "/publications?area=space-propulsion", label: "See the publication" },
-  },
-  {
-    headline: "PhD scholar wins best paper award at propulsion conference",
-    description: "Recognised for work on plasma-assisted ignition of sustainable aviation fuel blends.",
-    category: "Award",
-    date: "2026-03-15",
-    image: "/research/high-altitude.jpg",
-    imageAlt: "Aircraft flying at high altitude above the clouds",
-    link: { href: "/gallery?album=best-paper-award-for-plasma-assisted-ignition", label: "View photos" },
-  },
-  {
-    headline: "Applications open for summer research internships",
-    description:
-      "Undergraduate students can apply for an eight-week internship on plasma diagnostics and combustion experiments.",
-    category: "Announcement",
-    date: "2026-02-20",
-    link: { href: "/insights#hiring", label: "See open positions" },
-  },
-  {
-    headline: "Department open day: live ion thruster demonstration",
-    description: "School and college students saw an ion thruster running in the lab's vacuum chamber.",
+      "Jay Shiv Dixit and Manisha Patel HM will present combustion studies of Jet-A fuel in the group's fuel-flexible hybrid pintle injector at NAPC, IIT Hyderabad, 4–6 January 2027.",
     category: "Event",
-    date: "2025-12-12",
-    link: { href: "/gallery?album=ion-thruster-demonstration-for-visiting-students", label: "View photos" },
+    date: "2027-01-04",
+    link: { href: "/publications?area=clean-energy", label: "See the publication" },
   },
   {
-    headline: "New plasma diagnostics facility opened",
-    description: "The facility supports laser-induced plasma and microwave-enhanced ignition studies.",
-    category: "Milestone",
-    date: "2025-11-10",
-    image: "/research/plasma-discharge.jpg",
-    imageAlt: "Purple plasma discharge between two electrodes",
+    headline: "LPG–air injector study at the 64th Symposium (Japanese) on Combustion",
+    description:
+      "Manisha Patel HM and Jay Shiv Dixit's abstract on the combustion of LPG–air mixtures in a new injector configuration was accepted for the symposium, held 4–6 November 2026.",
+    category: "Publication",
+    date: "2026-11-04",
+    link: { href: "/publications?area=clean-energy", label: "See the publication" },
   },
   {
-    headline: "Patent granted for the hybrid pintle injector",
-    description: "The fuel-flexible injector developed by the group for cleaner combustion has been granted a patent.",
-    category: "Milestone",
-    date: "2025-08-05",
-    link: { href: "/research#clean-energy", label: "About this research" },
+    headline: "Electrospray array research presented at IAC 2026 in Antalya",
+    description:
+      "Punya Malaiya Jain presented a multiphysics model that explains why electrospray arrays lose efficiency as emitters are packed together, at the 77th International Astronautical Congress.",
+    category: "Event",
+    date: "2026-10-05",
+    image: "/gallery/iac-2026/poster-1.jpg",
+    imageAlt: "Punya Malaiya Jain beside the electrospray-array poster on a digital display at IAC 2026",
+    link: { href: "/gallery?album=electrospray-array-poster-at-iac-2026", label: "View photos" },
+  },
+  {
+    headline: "Two biofuel combustion papers at ISABE 2026",
+    description:
+      "Jay Shiv Dixit presented the group's numerical and experimental work on biofuel combustion with a hybrid injector at the 27th ISABE Conference, alongside a second paper on the injector's design.",
+    category: "Event",
+    date: "2026-09-25",
+    image: "/gallery/isabe-2026/talk.jpg",
+    imageAlt: "Jay Shiv Dixit presenting a slide on the need for advanced combustion technology",
+    link: { href: "/gallery?album=biofuel-combustion-talk-at-isabe-2026", label: "View photos" },
   },
 ];

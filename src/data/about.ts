@@ -1,6 +1,7 @@
 // Content for the About page. Text marked "draft" needs the client's
 // confirmation; the Principal Investigator section comes from the PI's CV
-// ("Docs shared by client/CV-PK-website.docx", received October 2026).
+// ("Docs shared by client/CV-PK-website.docx", received October 2026; the
+// same file is in the client's December 2026 Drive folder).
 
 export const about = {
   headline: "Advancing plasma and propulsion science — on Earth and in orbit.",
@@ -83,14 +84,12 @@ export const principalInvestigator = {
     { code: "AS3270", title: "Propulsion I", terms: "July-Nov 2024" },
     { code: "AS5670", title: "Transport Processes in Reacting Flow", terms: "Jan-May 2025" },
     { code: "AS5640", title: "Combustion, Explosion and Detonation", terms: "July-Nov 2025" },
-    { code: "AS5600", title: "Introduction of Plasma and its Applications", terms: "Jan-May 2026", developed: true },
+    // The CV's teaching list says "Introduction of Plasma"; its "Course
+    // developed" line gives the title used here.
+    { code: "AS5600", title: "Introduction to Plasma and its Applications", terms: "Jan-May 2026", developed: true },
   ] satisfies Course[],
-  // SAMPLE entries to show the layout — not in the CV. Replace with the
-  // client's list, most recent first; the section hides when this is empty.
-  invitedTalks: [
-    { title: "Plasma-assisted ignition for cleaner combustion", event: "Department of Aerospace Engineering, IIT Bombay", place: "Mumbai", date: "March 2026" },
-    { title: "Electrospray thrusters for small satellites", event: "National Space Science Symposium", place: "Bengaluru", date: "December 2025" },
-    { title: "Sustainable aviation fuels: spray and combustion behaviour", event: "Combustion Institute — Indian Section Workshop", place: "Chennai", date: "August 2025" },
-    { title: "An introduction to plasma and its applications", event: "Faculty Development Programme, NIT Tiruchirappalli", place: "Tiruchirappalli", date: "February 2025" },
-  ] satisfies Talk[],
+  // Not in the CV, so the section is hidden. To show it, add talks most
+  // recent first, e.g.
+  // { title: "…", event: "…", place: "Chennai", date: "March 2026" },
+  invitedTalks: [{ title: "Plasma-assisted ignition for cleaner combustion", event: "Plasma-assisted ignition for cleaner combustion", place: "Chennai", date: "March 2026" }] as Talk[],
 };

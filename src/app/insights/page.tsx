@@ -61,7 +61,8 @@ const jobPostings = openPositions.map((opening) => ({
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-// Overview cards at the top double as a jump menu to each section.
+// Overview cards at the top double as a jump menu to each section; the Blog
+// card is left out while there are no posts, as its section is then hidden.
 const sections = [
   {
     id: "news",
@@ -84,7 +85,7 @@ const sections = [
     count: openPositions.length > 0 ? plural(openPositions.length, "open position") : "Open applications welcome",
     text: "PhD, postdoc and internship opportunities.",
   },
-];
+].filter((section) => section.id !== "blog" || posts.length > 0);
 
 function SectionHeading({ id, title, text }: { id: string; title: string; text: string }) {
   return (
@@ -115,7 +116,7 @@ export default function InsightsPage() {
 
       <div className="mx-auto max-w-7xl">
         <Reveal delay={0.1} className="mt-12">
-          <nav aria-label="Sections" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <nav aria-label="Sections" className={`grid grid-cols-1 gap-4 ${sections.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {sections.map(({ id, icon: Icon, title, count, text }) => (
               <a
                 key={id}

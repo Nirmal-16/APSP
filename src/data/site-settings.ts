@@ -1,6 +1,7 @@
 // Site-wide text, contact info and homepage content.
 
 import type { Media, ModelKey } from "@/data/media";
+import type { ResearchAreaSlug } from "@/data/research-areas";
 
 // Visual on the Contact page — see data/media.ts for the options.
 const contactMedia: Media = {
@@ -33,10 +34,35 @@ export const siteSettings = {
   tagline:
     "Research in clean energy, plasma technologies, and space propulsion — from sustainable aviation fuels to electric thrusters.",
   heroHeadline: "Advancing Plasma, Propulsion & Clean Energy Research",
+  // Hero and "About the Group" text: from the client's Home document
+  // (WebDesign/Home/Advancing Plasma, Propulsion & Clean Energy Research.docx).
   heroSubtext:
-    "We study plasma-assisted combustion, electrospray and field-emission electric propulsion, and sustainable aviation fuels — research that spans how we power aircraft and how spacecraft move through space.",
-  aboutParagraph:
-    "The Advanced Plasma & Space Propulsion Group carries out research across four areas: clean energy (biofuels and sustainable aviation fuels), plasma technologies, space propulsion, and other emerging technologies. This site shares our research activities with students, PhD scholars, postdocs, and industry — and we welcome anyone interested in exploring our work or joining the laboratory to get in touch.",
+    "Our laboratory develops next-generation propulsion and energy technologies to make terrestrial power, aviation, and space exploration cleaner and more efficient.",
+  // The client's "About the Group" text, split so the homepage can lay it out:
+  // `lead` opens the section, each of `domains` is one step of the
+  // ground → air → space strip (`area` links it to that research area), and
+  // `team` sits in the "Work with us" section further down.
+  aboutGroup: {
+    lead: "Our research group is dedicated to developing next-generation technologies at the intersection of clean energy, space mobility, and aerospace propulsion. To address the growing demand for sustainable terrestrial power and high-efficiency flight, our work spans three interconnected domains.",
+    domains: [
+      {
+        label: "On the ground",
+        area: "plasma-technologies",
+        text: "First, we investigate plasma-assisted combustion and ignition systems to improve efficiency and stability in gas turbines, rocket engines, and industrial burners.",
+      },
+      {
+        label: "In the air",
+        area: "clean-energy",
+        text: "Second, we advance fuel-flexible combustion technologies tailored for Sustainable Aviation Fuels (SAFs) and biofuels, paving the way for low-carbon, next-generation aircraft.",
+      },
+      {
+        label: "In space",
+        area: "space-propulsion",
+        text: "Finally, extending beyond the atmosphere, we engineer electric and advanced space propulsion systems—including electrospray and field-emission electric propulsion—to enable agile satellite maneuvering, deep-space exploration, and interplanetary missions.",
+      },
+    ] as { label: string; area: ResearchAreaSlug; text: string }[],
+    team: "Led by our Principal Investigator, our multidisciplinary team brings together undergraduate and postgraduate students, PhD scholars, postdoctoral researchers, project staff, and interns. We warmly welcome enthusiastic individuals who are passionate about plasma science, space mobility, and clean energy research to collaborate with us or join our group.",
+  },
   // draft
   mission:
     "To understand and control the physics of plasma, combustion and electric propulsion — and turn that understanding into cleaner, more efficient propulsion systems.",
@@ -77,7 +103,7 @@ export const siteSettings = {
     ],
     links: [
       { href: "/research#space-propulsion", label: "Space propulsion research" },
-      { href: "/insights/blog/how-do-you-steer-a-satellite-the-size-of-a-shoebox", label: "Read the story" },
+      { href: "/publications?area=space-propulsion", label: "Read the papers" },
     ],
   },
   contact: {
