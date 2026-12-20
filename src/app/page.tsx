@@ -56,6 +56,12 @@ const areaCards = researchAreas.map((area) => {
   return { area, cover: cover?.type === "image" ? cover : undefined };
 });
 
+// "About the Group" steps, each joined to its research area for the icon, title and link.
+const domainSteps = siteSettings.aboutGroup.domains.map((domain) => ({
+  ...domain,
+  area: researchAreas.find((a) => a.slug === domain.area)!,
+}));
+
 // Granted patents, then the PI's national fellowships (from the About page).
 const recognition = [
   ...patents.map((p) => ({
@@ -176,10 +182,32 @@ export default function Home() {
       <section className="site-container py-24 text-center">
         <Reveal>
           <h2 className={sectionHeadingClass}>About the Group</h2>
-          <p className="mx-auto mt-6 max-w-4xl text-lg leading-relaxed text-pretty text-muted">
-            {siteSettings.aboutParagraph}
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-pretty text-muted">
+            {siteSettings.aboutGroup.lead}
           </p>
-          <Link href="/about" className={`mt-6 ${viewAllClass}`}>
+        </Reveal>
+
+        {/* Ground → air → space: one step per domain, joined by a line on wide screens */}
+        <ol className="relative mx-auto mt-14 grid w-full max-w-6xl grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+          <span aria-hidden className="absolute inset-x-[16.67%] top-6 hidden h-px bg-border md:block" />
+          {domainSteps.map(({ label, text, area }, i) => (
+            <li key={area.slug} className="relative">
+              <Reveal delay={i * 0.08} className="flex h-full flex-col items-center">
+                <span className="relative rounded-full bg-background px-3">
+                  <ResearchIcon icon={area.icon} size="lg" />
+                </span>
+                <p className="mt-4 text-xs font-medium uppercase tracking-widest text-accent">
+                  {String(i + 1).padStart(2, "0")} · {label}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">{area.title}</h3>
+                <p className="mt-3 max-w-sm leading-relaxed text-justify hyphens-auto text-muted">{text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+
+        <Reveal>
+          <Link href="/about" className={`mt-12 ${viewAllClass}`}>
             More about the group <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
@@ -463,9 +491,7 @@ export default function Home() {
       <section className="site-container my-24">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className={`text-balance ${sectionHeadingClass}`}>Work with us</h2>
-          <p className="mt-3 text-pretty text-muted">
-            We welcome students, PhD scholars, postdocs and industry partners.
-          </p>
+          <p className="mt-4 leading-relaxed text-pretty text-muted">{siteSettings.aboutGroup.team}</p>
         </Reveal>
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
           {ctaCards.map(({ icon: Icon, title, text, href, label }, i) => (
