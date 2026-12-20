@@ -88,8 +88,14 @@ export const principalInvestigator = {
     // developed" line gives the title used here.
     { code: "AS5600", title: "Introduction to Plasma and its Applications", terms: "Jan-May 2026", developed: true },
   ] satisfies Course[],
-  // Not in the CV, so the section is hidden. To show it, add talks most
-  // recent first, e.g.
-  // { title: "…", event: "…", place: "Chennai", date: "March 2026" },
-  invitedTalks: [{ title: "Plasma-assisted ignition for cleaner combustion", event: "Plasma-assisted ignition for cleaner combustion", place: "Chennai", date: "March 2026" }] as Talk[],
+  // Most recent first; an empty list hides the section. The talk below is a
+  // sample until the client confirms its exact title and event.
+  invitedTalks: [
+    {
+      title: "Plasma-assisted ignition for cleaner combustion",
+      event: "Plasma-assisted ignition for cleaner combustion",
+      place: "Chennai",
+      date: "March 2026",
+    },
+  ] as Talk[],
 };
