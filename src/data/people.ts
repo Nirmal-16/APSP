@@ -76,7 +76,6 @@ export const people: Person[] = [
     role: "Principal Investigator",
     focus: "Plasma-assisted combustion, electric propulsion and clean energy",
     areas: ["plasma-technologies", "space-propulsion", "clean-energy", "other-technologies"],
-    email: "pkumar@iitm.ac.in",
     bio: "Assistant Professor in the Department of Aerospace Engineering at IIT Madras since October 2022. Research spans plasma-assisted ignition and combustion, electrospray and field-emission electric propulsion, and cleaner fuels for aviation.",
   },
   {

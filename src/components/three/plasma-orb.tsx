@@ -72,7 +72,9 @@ export function PlasmaOrbCanvas() {
       <pointLight position={[5, 5, 5]} intensity={1.4} color="#22d3ee" />
       <pointLight position={[-5, -3, -5]} intensity={0.9} color="#818cf8" />
       <PlasmaCore />
-      <Sparkles count={100} scale={4} size={2.5} speed={0.4} color="#22d3ee" />
+      {/* Glowing dots: large cyan ones, plus a few small white ones that sparkle on the dark theme. */}
+      <Sparkles count={45} scale={4} size={6} speed={0.4} color="#22d3ee" />
+      <Sparkles count={15} scale={4} size={4} speed={0.4} color="#ffffff" />
       <OrbitControls
         enableZoom={false}
         enablePan={false}

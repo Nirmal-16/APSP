@@ -33,34 +33,33 @@ export const siteSettings = {
   shortName: "APSP Group",
   tagline:
     "Research in clean energy, plasma technologies, and space propulsion — from sustainable aviation fuels to electric thrusters.",
-  heroHeadline: "Advancing Plasma, Propulsion & Clean Energy Research",
-  // Hero and "About the Group" text: from the client's Home document
+  // Small line above the homepage headline.
+  heroEyebrow: "Department of Aerospace Engineering · IIT Madras",
+  heroHeadline: "Advancing Plasma, Space Propulsion & Clean Energy Research",
+  // Hero and "About Us" text: from the client's Home document
   // (WebDesign/Home/Advancing Plasma, Propulsion & Clean Energy Research.docx).
   heroSubtext:
     "Our laboratory develops next-generation propulsion and energy technologies to make terrestrial power, aviation, and space exploration cleaner and more efficient.",
   // The client's "About the Group" text, split so the homepage can lay it out:
-  // `lead` opens the section, each of `domains` is one step of the
-  // ground → air → space strip (`area` links it to that research area), and
+  // `lead` opens the section, each of `domains` is one column under it
+  // (`area` gives the column its icon and title), and
   // `team` sits in the "Work with us" section further down.
   aboutGroup: {
     lead: "Our research group is dedicated to developing next-generation technologies at the intersection of clean energy, space mobility, and aerospace propulsion. To address the growing demand for sustainable terrestrial power and high-efficiency flight, our work spans three interconnected domains.",
     domains: [
       {
-        label: "On the ground",
         area: "plasma-technologies",
-        text: "First, we investigate plasma-assisted combustion and ignition systems to improve efficiency and stability in gas turbines, rocket engines, and industrial burners.",
+        text: "We investigate plasma-assisted combustion and ignition systems to improve efficiency and stability in gas turbines, rocket engines, and industrial burners.",
       },
       {
-        label: "In the air",
         area: "clean-energy",
-        text: "Second, we advance fuel-flexible combustion technologies tailored for Sustainable Aviation Fuels (SAFs) and biofuels, paving the way for low-carbon, next-generation aircraft.",
+        text: "We advance fuel-flexible combustion technologies tailored for Sustainable Aviation Fuels (SAFs) and biofuels, paving the way for low-carbon, next-generation aircraft.",
       },
       {
-        label: "In space",
         area: "space-propulsion",
-        text: "Finally, extending beyond the atmosphere, we engineer electric and advanced space propulsion systems—including electrospray and field-emission electric propulsion—to enable agile satellite maneuvering, deep-space exploration, and interplanetary missions.",
+        text: "Extending beyond the atmosphere, we engineer electric and advanced space propulsion systems—including electrospray and field-emission electric propulsion—to enable agile satellite maneuvering, deep-space exploration, and interplanetary missions.",
       },
-    ] as { label: string; area: ResearchAreaSlug; text: string }[],
+    ] as { area: ResearchAreaSlug; text: string }[],
     team: "Led by our Principal Investigator, our multidisciplinary team brings together undergraduate and postgraduate students, PhD scholars, postdoctoral researchers, project staff, and interns. We warmly welcome enthusiastic individuals who are passionate about plasma science, space mobility, and clean energy research to collaborate with us or join our group.",
   },
   // draft
@@ -116,7 +115,7 @@ export const siteSettings = {
     lead: {
       name: "Dr. Pravendra Kumar",
       role: "Group Head",
-      email: "pkumar@iitm.ac.in", // their direct email (from the CV); leave empty to use the lab email
+      email: "pkumar[at]iitm[dot]ac[dot]in", // their direct email, hidden from spam bots (see lib/email.ts); leave empty to use the lab email
       photo: "/people/pravendra-kumar.jpg", // "" shows initials
       profile: "/about#principal-investigator",
     },

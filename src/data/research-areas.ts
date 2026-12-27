@@ -9,11 +9,9 @@ import type { Media } from "@/data/media";
 // and license noted in a comment beside it. To replace one, put the new photo in /public/research
 // and change `src` and `alt`. An optional `caption` shows over the image.
 
-// Header text for the Research page. draft
-export const researchIntro = {
-  headline: "From cleaner flames to precise thrust in orbit.",
-  text: "Our work spans four connected areas — clean energy, plasma technologies, space propulsion and other emerging technologies. Select a focus area to learn more.",
-};
+// Shown in search results and link previews. draft
+export const researchDescription =
+  "Our work spans four connected areas — clean energy, plasma technologies, space propulsion and other emerging technologies.";
 
 // How the group works — each line is backed by the team's own bios.
 export const researchApproach = [
@@ -34,17 +32,14 @@ export const researchApproach = [
 // `icon` keys map to lucide-react icons via src/components/icons/research-icon.tsx
 export type ResearchIconKey = "leaf" | "atom" | "rocket" | "sparkles";
 
-// `visual` picks the animated illustration on the Research page
-// (src/components/research/research-visual.tsx).
-export type ResearchVisualKey = "combustion" | "plasma" | "propulsion" | "microscale";
-
 // One focus area; opens in a popup on the Research page.
 interface ResearchTopic {
   name: string;
   description: string;
   details?: string[]; // extra paragraphs shown in the popup
-  media?: Media; // image, video or 3D model; without one, the popup shows the area's animation
-  // More photos and videos, shown as thumbnails under `media` in the popup.
+  media: Media; // image, video or 3D model
+  // More photos and videos. The popup slides through these after `media`, with
+  // a thumbnail for each.
   // Videos need a `poster` so their thumbnail has a picture.
   gallery?: Media[];
 }
@@ -57,7 +52,7 @@ export interface ResearchArea {
   subtitle: string;
   summary: string;
   icon: ResearchIconKey;
-  visual: ResearchVisualKey;
+  image: { src: string; alt: string }; // the lab's own photo, beside the area's text on the Research page
   topics: ResearchTopic[];
 }
 
@@ -65,7 +60,10 @@ export const researchAreas: ResearchArea[] = [
   {
     slug: "clean-energy",
     icon: "leaf",
-    visual: "combustion",
+    image: {
+      src: "/research/atvc-cavity-flame-photo-2.jpg",
+      alt: "Blue cavity flame in the group's annular trapped vortex combustor",
+    },
     title: "Clean Energy",
     subtitle: "Biofuels and Sustainable Aviation Fuels",
     summary:
@@ -147,7 +145,10 @@ export const researchAreas: ResearchArea[] = [
   {
     slug: "plasma-technologies",
     icon: "atom",
-    visual: "plasma",
+    image: {
+      src: "/research/microwave-laser-plasma-frame-2.jpg",
+      alt: "Bright laser-induced plasma kernel during a microwave pulse, from the group's experiments",
+    },
     title: "Plasma Technologies",
     subtitle: "Plasma for ignition and combustion",
     summary:
@@ -217,7 +218,10 @@ export const researchAreas: ResearchArea[] = [
   {
     slug: "space-propulsion",
     icon: "rocket",
-    visual: "propulsion",
+    image: {
+      src: "/research/electrospray-experiment-frame-1.jpg",
+      alt: "Backlit needle array during one of the group's electrospray experiments",
+    },
     title: "Space Propulsion",
     subtitle: "Satellite and electric propulsion",
     summary:
@@ -334,7 +338,10 @@ export const researchAreas: ResearchArea[] = [
   {
     slug: "other-technologies",
     icon: "sparkles",
-    visual: "microscale",
+    image: {
+      src: "/research/oxygen-concentrator-setup-1.jpg",
+      alt: "The group's laboratory-scale oxygen concentrator",
+    },
     title: "Other Technologies",
     subtitle: "Small-scale combustion and life support",
     summary:

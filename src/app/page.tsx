@@ -7,25 +7,22 @@ import {
   Check,
   Compass,
   Handshake,
-  Images,
   Landmark,
   Medal,
   ScrollText,
   Target,
 } from "lucide-react";
 import { principalInvestigator } from "@/data/about";
-import { albumSlug, gallery } from "@/data/gallery";
 import { openOpenings } from "@/data/hirings";
 import { news } from "@/data/news";
 import { collaboratorRoles, people } from "@/data/people";
 import { fundedProjects, patents, publications } from "@/data/publications";
 import { researchAreas } from "@/data/research-areas";
 import { siteSettings } from "@/data/site-settings";
-import { formatDate } from "@/lib/format-date";
 import { HeroBackground } from "@/components/home/hero-background";
 import { HeroNews } from "@/components/home/hero-news";
+import { NewsCarousel } from "@/components/home/news-carousel";
 import { ResearchIcon } from "@/components/icons/research-icon";
-import { FittedImage } from "@/components/media/fitted-image";
 import { MediaSlot, ModelCanvas } from "@/components/media/media-slot";
 import { Reveal } from "@/components/motion/reveal";
 import { StatCounter } from "@/components/motion/stat-counter";
@@ -56,8 +53,8 @@ const areaCards = researchAreas.map((area) => {
   return { area, cover: cover?.type === "image" ? cover : undefined };
 });
 
-// "About the Group" steps, each joined to its research area for the icon, title and link.
-const domainSteps = siteSettings.aboutGroup.domains.map((domain) => ({
+// "About Us" domains, each joined to its research area for the icon, title and link.
+const domains = siteSettings.aboutGroup.domains.map((domain) => ({
   ...domain,
   area: researchAreas.find((a) => a.slug === domain.area)!,
 }));
@@ -75,8 +72,8 @@ const recognition = [
     .map((a) => ({ icon: Medal, kind: "Fellowship", title: a.title, detail: `${a.by} · ${a.year}` })),
 ];
 
-const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-const latestAlbums = [...gallery].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+// Up to three sit in a plain row; more than that slide automatically.
+const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
 
 const sectionHeadingClass = "text-2xl font-semibold tracking-tight text-foreground sm:text-3xl";
 const viewAllClass =
@@ -133,7 +130,7 @@ export default function Home() {
         <HeroBackground />
         <div className="site-container grid grid-cols-1 items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16">
           <Reveal className="flex flex-col items-center text-center lg:items-start lg:text-left">
-            <p className="text-sm font-medium text-accent">{siteSettings.labName}</p>
+            <p className="text-sm font-medium text-accent">{siteSettings.heroEyebrow}</p>
             <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
               {siteSettings.heroHeadline}
             </h1>
@@ -181,30 +178,27 @@ export default function Home() {
       {/* About, mission and vision */}
       <section className="site-container py-24 text-center">
         <Reveal>
-          <h2 className={sectionHeadingClass}>About the Group</h2>
+          <h2 className={sectionHeadingClass}>About Us</h2>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-pretty text-muted">
             {siteSettings.aboutGroup.lead}
           </p>
         </Reveal>
 
-        {/* Ground → air → space: one step per domain, joined by a line on wide screens */}
-        <ol className="relative mx-auto mt-14 grid w-full max-w-6xl grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+        {/* One column per domain, icons joined by a line on wide screens */}
+        <ul className="relative mx-auto mt-14 grid w-full max-w-6xl grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
           <span aria-hidden className="absolute inset-x-[16.67%] top-6 hidden h-px bg-border md:block" />
-          {domainSteps.map(({ label, text, area }, i) => (
+          {domains.map(({ text, area }, i) => (
             <li key={area.slug} className="relative">
               <Reveal delay={i * 0.08} className="flex h-full flex-col items-center">
                 <span className="relative rounded-full bg-background px-3">
                   <ResearchIcon icon={area.icon} size="lg" />
                 </span>
-                <p className="mt-4 text-xs font-medium uppercase tracking-widest text-accent">
-                  {String(i + 1).padStart(2, "0")} · {label}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold text-foreground">{area.title}</h3>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">{area.title}</h3>
                 <p className="mt-3 max-w-sm leading-relaxed text-justify hyphens-auto text-muted">{text}</p>
               </Reveal>
             </li>
           ))}
-        </ol>
+        </ul>
 
         <Reveal>
           <Link href="/about" className={`mt-12 ${viewAllClass}`}>
@@ -319,53 +313,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* From the lab — latest gallery albums */}
-      {latestAlbums.length > 0 && (
-        <section className="border-t border-border bg-surface">
-          <div className="site-container py-24">
-            <SectionHeader
-              title="From the Lab"
-              text="Experiments, facilities, conferences and milestones, in pictures."
-              href="/gallery"
-              linkLabel="View gallery"
-            />
-            <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-              {latestAlbums.map((album, i) => (
-                <li key={albumSlug(album)}>
-                  <Reveal delay={i * 0.06} className="h-full">
-                    <Link
-                      href={`/gallery?album=${albumSlug(album)}`}
-                      className="group relative block aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-black sm:aspect-[4/3]"
-                    >
-                      <FittedImage
-                        src={album.photos[0].src}
-                        alt={album.photos[0].alt}
-                        sizes="(min-width: 1024px) 25vw, 50vw"
-                        className="transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                      {album.photos.length > 1 && (
-                        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
-                          <Images className="h-3.5 w-3.5" /> {album.photos.length}
-                        </span>
-                      )}
-                      <span className="absolute inset-x-0 bottom-0 block p-4 text-white">
-                        <span className="block text-xs text-white/75">
-                          {album.category} · {formatDate(album.date)}
-                        </span>
-                        <span className="mt-1 line-clamp-2 block text-sm leading-snug font-semibold">{album.title}</span>
-                      </span>
-                    </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
       {/* Latest news */}
-      <section className="border-t border-border">
+      <section className="border-t border-border bg-surface">
         <div className="site-container py-24">
           <SectionHeader
             title="Latest News"
@@ -373,21 +322,27 @@ export default function Home() {
             href="/insights#news"
             linkLabel="All news"
           />
-          <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {latestNews.map((item, i) => (
-              <li key={item.headline}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <NewsCard item={item} surface />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          {latestNews.length > 3 ? (
+            <Reveal className="mt-10">
+              <NewsCarousel items={latestNews} />
+            </Reveal>
+          ) : (
+            <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latestNews.map((item, i) => (
+                <li key={item.headline}>
+                  <Reveal delay={i * 0.08} className="h-full">
+                    <NewsCard item={item} />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
       {/* Funding & recognition */}
       {(fundedProjects.length > 0 || recognition.length > 0) && (
-        <section className="border-t border-border bg-surface">
+        <section className="border-t border-border">
           <div className="site-container py-24">
             <SectionHeader
               title="Funding & Recognition"
@@ -397,7 +352,7 @@ export default function Home() {
             />
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
               {fundedProjects.length > 0 && (
-                <Reveal className="rounded-3xl border border-border bg-background p-6 sm:p-8">
+                <Reveal className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
                   <h3 className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-accent">
                     <Landmark className="h-4 w-4" /> Sponsored research
                   </h3>
@@ -420,7 +375,7 @@ export default function Home() {
                 <Reveal delay={0.1}>
                   <ul className="flex h-full flex-col gap-4">
                     {recognition.map(({ icon: Icon, kind, title, detail }) => (
-                      <li key={title} className="flex flex-1 gap-4 rounded-3xl border border-border bg-background p-6">
+                      <li key={title} className="flex flex-1 gap-4 rounded-3xl border border-border bg-surface p-6">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                           <Icon className="h-5 w-5" />
                         </span>
@@ -441,7 +396,7 @@ export default function Home() {
 
       {/* Collaborators */}
       {siteSettings.collaborators.length > 0 && (
-        <section className="border-t border-border">
+        <section className="border-y border-border bg-surface">
           <div className="site-container py-24">
             <Reveal>
               <h2 className={sectionHeadingClass}>Collaborators</h2>
@@ -466,7 +421,7 @@ export default function Home() {
                     </span>
                   );
                   const tileClass =
-                    "group flex h-24 items-center justify-center rounded-2xl border border-border bg-surface px-5 transition-colors hover:border-primary/50";
+                    "group flex h-24 items-center justify-center rounded-2xl border border-border bg-background px-5 transition-colors hover:border-primary/50";
                   return (
                     <li key={collaborator.name}>
                       {collaborator.url ? (

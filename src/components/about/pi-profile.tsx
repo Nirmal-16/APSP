@@ -1,6 +1,5 @@
 import Image from "next/image";
 import {
-  Award,
   Briefcase,
   GraduationCap,
   Mail,
@@ -10,18 +9,15 @@ import {
 } from "lucide-react";
 import { principalInvestigator as pi } from "@/data/about";
 import { personInitials } from "@/data/people";
+import { EmailButton } from "@/components/contact/email-button";
 import { IconMark } from "@/components/icons/icon-mark";
 import { Reveal } from "@/components/motion/reveal";
-import { StatCounter } from "@/components/motion/stat-counter";
 
 const cardClass = "h-full rounded-3xl border border-border bg-surface p-6 sm:p-8";
 
-const stats = [
-  { value: "PhD", label: "The University of Tokyo" },
-  { value: String(pi.countries.length), label: "Countries of study and research" },
-  { value: "1", label: `Patent granted: ${pi.patent}` },
-  // Distinct courses — the teaching list repeats a course for each term.
-  { value: String(new Set(pi.teaching.map((course) => course.code)).size), label: "Courses taught" },
+const journeyGroups = [
+  { label: "Education", icon: GraduationCap, steps: pi.journey.filter((step) => step.kind === "education") },
+  { label: "Employment", icon: Briefcase, steps: pi.journey.filter((step) => step.kind === "work") },
 ];
 
 function CardTitle({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
@@ -76,90 +72,53 @@ export function PiProfile() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={`mailto:${pi.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <EmailButton
+                address={pi.email}
                 className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
               >
                 <Mail className="h-4 w-4" />
                 {pi.email}
-              </a>
+              </EmailButton>
             </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-surface px-4 py-6 text-center">
-                <StatCounter value={stat.value} />
-                <p className="mt-1 text-sm text-muted">{stat.label}</p>
-              </div>
-            ))}
           </div>
         </article>
       </Reveal>
 
-      {/* Journey | recognition */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Reveal>
-          <section className={cardClass}>
-            <CardTitle icon={Route}>Academic journey</CardTitle>
-            <ol className="mt-6 flex flex-col">
-              {pi.journey.map((step, i) => {
-                const Icon = step.kind === "work" ? Briefcase : GraduationCap;
-                return (
-                  <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
-                    {/* Line connecting this icon to the next one */}
-                    {i < pi.journey.length - 1 && (
-                      <span className="absolute top-9 bottom-0 left-[1.0625rem] w-px bg-border" />
-                    )}
-                    <span
-                      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
-                        step.current ? "border-accent bg-accent text-white" : "border-border bg-background text-accent"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 pt-1">
-                      <p className="text-xs font-medium uppercase tracking-widest text-accent">{step.period}</p>
-                      <p className="mt-1 font-medium text-foreground">{step.title}</p>
-                      <p className="text-sm text-muted">{step.place}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <section className={cardClass}>
-            <CardTitle icon={Award}>Recognition</CardTitle>
-            <ul className="mt-6 flex flex-col gap-4">
-              {pi.awards.map((award) => (
-                <li key={award.title} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <div>
-                    <p className="font-medium text-foreground">{award.title}</p>
-                    <p className="text-sm text-muted">
-                      {award.by} · {award.year}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <h4 className="mt-8 text-xs font-medium uppercase tracking-widest text-muted">Memberships</h4>
-            <ul className="mt-4 flex flex-col gap-3">
-              {pi.memberships.map((membership) => (
-                <li key={membership} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <p className="text-foreground">{membership}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Reveal>
-      </div>
+      {/* Journey: education and employment, each its own timeline; side by side from lg up */}
+      <Reveal>
+        <section className={cardClass}>
+          <CardTitle icon={Route}>Academic journey</CardTitle>
+          <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2">
+            {journeyGroups.map(({ label, icon: Icon, steps }) => (
+              <div key={label}>
+                <h4 className="text-xs font-medium uppercase tracking-widest text-muted">{label}</h4>
+                <ol className="mt-5 flex flex-col">
+                  {steps.map((step, i) => (
+                    <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
+                      {/* Line connecting this icon to the next one */}
+                      {i < steps.length - 1 && (
+                        <span className="absolute top-9 bottom-0 left-[1.0625rem] w-px bg-border" />
+                      )}
+                      <span
+                        className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
+                          step.current ? "border-accent bg-accent text-white" : "border-border bg-background text-accent"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 pt-1">
+                        <p className="text-xs font-medium uppercase tracking-widest text-accent">{step.period}</p>
+                        <p className="mt-1 font-medium text-foreground">{step.title}</p>
+                        <p className="text-sm text-muted">{step.place}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Teaching */}
       <Reveal>

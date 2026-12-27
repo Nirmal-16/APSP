@@ -9,7 +9,6 @@ import { publicationsInArea } from "@/data/publications";
 import type { ResearchArea } from "@/data/research-areas";
 import { ResearchIcon } from "@/components/icons/research-icon";
 import { ResearchTopicDialog } from "@/components/research/research-topic-dialog";
-import { ResearchVisual } from "@/components/research/research-visual";
 
 const labelClass = "text-xs font-medium uppercase tracking-widest text-muted";
 
@@ -37,7 +36,7 @@ export function ResearchAreaSection({ area, flip }: { area: ResearchArea; flip: 
   return (
     <section
       id={area.slug}
-      className="scroll-mt-36 rounded-3xl border border-border bg-surface p-6 transition-colors target:border-primary sm:p-8 lg:p-10"
+      className="scroll-mt-44 rounded-3xl border border-border bg-surface p-6 transition-colors target:border-primary sm:p-8 lg:p-10"
     >
       {/* 30% visual / 70% content from lg up; the visual fills the card's height. */}
       <div className={`grid grid-cols-1 gap-8 lg:gap-12 ${flip ? "lg:grid-cols-[7fr_3fr]" : "lg:grid-cols-[3fr_7fr]"}`}>
@@ -46,9 +45,13 @@ export function ResearchAreaSection({ area, flip }: { area: ResearchArea; flip: 
             flip ? "lg:order-2" : ""
           }`}
         >
-          <div className="absolute inset-0">
-            <ResearchVisual variant={area.visual} />
-          </div>
+          <Image
+            src={area.image.src}
+            alt={area.image.alt}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
 
         <div>

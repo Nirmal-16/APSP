@@ -4,8 +4,7 @@
 // same file is in the client's December 2026 Drive folder).
 
 export const about = {
-  headline: "Advancing plasma and propulsion science — on Earth and in orbit.",
-  // draft
+  // Shown in search results and link previews. draft
   intro:
     "A research group in the Department of Aerospace Engineering at IIT Madras, studying how plasma, cleaner fuels and electric thrusters can make propulsion more efficient — from aircraft engines to small satellites.",
 };
@@ -36,7 +35,7 @@ export const principalInvestigator = {
   name: "Dr. Pravendra Kumar",
   title: "Assistant Professor",
   department: "Department of Aerospace Engineering, IIT Madras",
-  email: "pkumar@iitm.ac.in",
+  email: "pkumar[at]iitm[dot]ac[dot]in", // hidden from spam bots — see lib/email.ts
   photo: "/people/pravendra-kumar.jpg", // square portrait, shown in a circle; "" shows initials
   // Written from the CV — confirm wording with the client.
   bio: [
@@ -50,7 +49,7 @@ export const principalInvestigator = {
     "Sustainable aviation fuels & biofuels",
     "Meso-scale combustion",
   ],
-  // Most recent first.
+  // Most recent first; shown as an Education and an Employment timeline.
   journey: [
     { period: "2022 – Present", title: "Assistant Professor", place: "IIT Madras", kind: "work", current: true },
     { period: "2021 – 2022", title: "BK21 Post-doctoral Fellow", place: "Seoul National University, South Korea", kind: "work" },
@@ -60,20 +59,12 @@ export const principalInvestigator = {
     { period: "2009 – 2012", title: "B.Tech, Aeronautical Engineering", place: "Gautam Buddha Technical University, Lucknow", kind: "education" },
     { period: "2006 – 2009", title: "Diploma, Mechanical Engineering (Automobile)", place: "Board of Technical Education, Uttar Pradesh", kind: "education" },
   ] satisfies JourneyStep[],
-  // Countries of study and research, from the journey above.
-  countries: ["India", "Japan", "South Korea"],
-  patent: "Hybrid Pintle Injector",
+  // The "Government of India" ones show under Funding & Recognition on the homepage.
   awards: [
     { title: "National Post-doctoral Fellowship", by: "Government of India", year: "2021–2023" },
     { title: "National Overseas Scholarship (PhD)", by: "Government of India", year: "2017–2020" },
     { title: "18th University Rank", by: "Gautam Buddha Technical University, Lucknow", year: "2012" },
     { title: "2nd Academic Prize", by: "Government Polytechnic Ghaziabad", year: "2009" },
-  ],
-  memberships: [
-    "The Combustion Institute — Japan & Indian Sections",
-    "Combustion Society of Japan",
-    "Aeronautical Society of India",
-    "Indian Society of Outer Space Utilization (ISOSU)",
   ],
   // As listed in the CV, in the CV's order. The CV repeats AS5640 (July-Nov
   // 2025); it's listed once here.
