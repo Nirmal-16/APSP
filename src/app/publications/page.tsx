@@ -3,9 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, FileText, Landmark } from "lucide-react";
 import {
   fundedProjects,
-  groupHeadName,
   patents,
-  publicationTypes,
   publications,
   publicationUrl,
   typeLabel,
@@ -17,7 +15,6 @@ import { pageMetadata } from "@/lib/seo";
 import { IconMark } from "@/components/icons/icon-mark";
 import { BackToTop } from "@/components/motion/back-to-top";
 import { Reveal } from "@/components/motion/reveal";
-import { StatCounter } from "@/components/motion/stat-counter";
 import { PublicationBrowser } from "@/components/publications/publication-browser";
 import { typeStyle } from "@/components/publications/type-style";
 
@@ -27,16 +24,6 @@ export const metadata = pageMetadata({
     "Journal articles, conference papers and posters by the group, with DOI links and citations — plus patents and funded research projects.",
   path: "/publications",
 });
-
-const firstYear = Math.min(...publications.map((pub) => pub.year));
-
-const stats = [
-  ...publicationTypes.map((t) => ({
-    value: String(publications.filter((pub) => pub.type === t.type).length),
-    label: t.plural,
-  })),
-  { value: String(firstYear), label: "Publishing since" },
-];
 
 const areaTitle = Object.fromEntries(researchAreas.map((a) => [a.slug, a.title]));
 
@@ -94,33 +81,11 @@ const scholarUrl = siteSettings.socials.googleScholar;
 
 export default function PublicationsPage() {
   return (
-    <div className="site-container py-24">
-      {/* Left-aligned on phones, where centred multi-line text looks ragged. */}
-      <Reveal className="mx-auto max-w-3xl sm:text-center">
-        <p className="text-sm font-medium text-accent">Publications</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-          Our research, published and presented.
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">
-          Journal articles, conference papers and posters from the group, most recent first.{" "}
-          <strong className="font-semibold text-accent">{groupHeadName}</strong> is highlighted in each author list,
-          and lab members link to their profiles.
-        </p>
-      </Reveal>
+    <div className="site-container pt-16 pb-24">
+      <h1 className="sr-only">Publications</h1>
 
       <div className="mx-auto max-w-6xl">
-        <Reveal delay={0.1} className="mx-auto mt-12 max-w-4xl">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col justify-center bg-surface px-4 py-6 text-center">
-                <StatCounter value={stat.value} />
-                <p className="mt-1 text-sm text-muted">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <section aria-labelledby="selected" className="mt-20">
+        <section aria-labelledby="selected">
           <Reveal className="mb-8 sm:text-center">
             <h2 id="selected" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Selected publications

@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { researchAreas } from "@/data/research-areas";
+import { ResearchIcon } from "@/components/icons/research-icon";
 
-// Sticky category navigation that highlights the area in view. The homepage
-// cards link to these same anchors.
+// Full-width tab bar under the navbar: one large tab per area, with the area in
+// view highlighted. It stays on screen while scrolling, and scrolls sideways on
+// phones. The homepage cards link to these same anchors.
 export function ResearchNav() {
-  const [current, setCurrent] = useState<string | null>(null);
+  const [current, setCurrent] = useState<string>(researchAreas[0].slug);
 
   useEffect(() => {
     // Only a thin band across the middle of the screen counts as "in view".
@@ -28,22 +30,33 @@ export function ResearchNav() {
   return (
     <nav
       aria-label="Research areas"
-      className="sticky top-[4.25rem] z-40 -mx-4 mt-12 overflow-x-auto border-y border-border bg-background/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+      className="sticky top-[4.25rem] z-40 border-b border-border bg-surface/90 backdrop-blur-md"
     >
-      <ul className="flex gap-2 whitespace-nowrap lg:justify-center">
-        {researchAreas.map((area) => (
-          <li key={area.slug}>
-            <a
-              href={`#${area.slug}`}
-              aria-current={current === area.slug ? "true" : undefined}
-              className={`block rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary ${
-                current === area.slug ? "border-primary text-primary" : "border-border text-muted"
-              }`}
-            >
-              {area.title}
-            </a>
-          </li>
-        ))}
+      <ul className="site-container flex overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+        {researchAreas.map((area) => {
+          const active = current === area.slug;
+          return (
+            <li key={area.slug} className="shrink-0">
+              <a
+                href={`#${area.slug}`}
+                aria-current={active ? "true" : undefined}
+                className={`group relative flex h-full items-center gap-3 px-4 py-4 transition-colors lg:justify-center lg:py-5 ${
+                  active ? "bg-gradient-to-t from-primary/20 to-transparent" : "hover:bg-surface-hover"
+                }`}
+              >
+                <ResearchIcon icon={area.icon} />
+                <span
+                  className={`text-base font-semibold whitespace-nowrap transition-colors group-hover:text-foreground lg:text-lg ${
+                    active ? "text-foreground" : "text-muted"
+                  }`}
+                >
+                  {area.title}
+                </span>
+                {active && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" />}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

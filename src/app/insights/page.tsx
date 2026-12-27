@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, ChevronDown, Mail, Newspaper, PenLine, Quote } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Quote } from "lucide-react";
 import { blogPosts } from "@/data/blog";
 import { applicantFaqs, applicationSteps, openOpenings, testimonials } from "@/data/hirings";
-import { news } from "@/data/news";
 import { siteSettings } from "@/data/site-settings";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { BlogCard } from "@/components/insights/blog-card";
@@ -59,34 +58,6 @@ const jobPostings = openPositions.map((opening) => ({
   url: `${siteUrl}/insights#hiring`,
 }));
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-// Overview cards at the top double as a jump menu to each section; the Blog
-// card is left out while there are no posts, as its section is then hidden.
-const sections = [
-  {
-    id: "news",
-    icon: Newspaper,
-    title: "News & announcements",
-    count: plural(news.length, "update"),
-    text: "Grants, awards, papers, events and milestones.",
-  },
-  {
-    id: "blog",
-    icon: PenLine,
-    title: "Blog",
-    count: plural(posts.length, "article"),
-    text: "Our research explained by the people doing it.",
-  },
-  {
-    id: "hiring",
-    icon: BriefcaseBusiness,
-    title: "Join the group",
-    count: openPositions.length > 0 ? plural(openPositions.length, "open position") : "Open applications welcome",
-    text: "PhD, postdoc and internship opportunities.",
-  },
-].filter((section) => section.id !== "blog" || posts.length > 0);
-
 function SectionHeading({ id, title, text }: { id: string; title: string; text: string }) {
   return (
     <Reveal className="mb-8">
@@ -102,44 +73,11 @@ export default function InsightsPage() {
   const openApplication = `mailto:${siteSettings.email}?subject=${encodeURIComponent("Open application")}`;
 
   return (
-    <div className="site-container py-24">
-      {/* Left-aligned on phones, where centred multi-line text looks ragged. */}
-      <Reveal className="mx-auto max-w-3xl sm:text-center">
-        <p className="text-sm font-medium text-accent">Insights</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-          What&apos;s happening in the group.
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">
-          The latest news and announcements, articles from our researchers, and the positions we&apos;re hiring for.
-        </p>
-      </Reveal>
+    <div className="site-container pt-16 pb-24">
+      <h1 className="sr-only">Insights</h1>
 
       <div className="mx-auto max-w-7xl">
-        <Reveal delay={0.1} className="mt-12">
-          <nav aria-label="Sections" className={`grid grid-cols-1 gap-4 ${sections.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-            {sections.map(({ id, icon: Icon, title, count, text }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className="group flex items-start gap-4 rounded-3xl border border-border bg-surface p-5 transition-colors hover:border-primary/50 sm:flex-col sm:p-6"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 font-semibold text-foreground transition-colors group-hover:text-primary">
-                    {title}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                  <span className="mt-0.5 block text-sm font-medium text-accent">{count}</span>
-                  <span className="mt-1 block text-sm text-muted">{text}</span>
-                </span>
-              </a>
-            ))}
-          </nav>
-        </Reveal>
-
-        <section id="news" aria-labelledby="news-heading" className="mt-24 scroll-mt-24">
+        <section id="news" aria-labelledby="news-heading" className="scroll-mt-24">
           <SectionHeading
             id="news-heading"
             title="News & announcements"

@@ -83,14 +83,20 @@ export function HeroBackground() {
         ctx.fill();
       }
 
-      // Each shooting star is a fading trail of dots behind its head.
+      // Each shooting star is a fading trail of dots behind a softly glowing head.
       for (const s of shooting) {
         if (!s) continue;
+        const headFade = Math.min(1, s.life * 1.5);
+        const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 9);
+        glow.addColorStop(0, `rgba(${trail},${0.55 * headFade})`);
+        glow.addColorStop(1, `rgba(${trail},0)`);
+        ctx.fillStyle = glow;
+        ctx.fillRect(s.x - 9, s.y - 9, 18, 18);
         for (let i = 0; i < 24; i++) {
-          const fade = (1 - i / 24) * Math.min(1, s.life);
-          ctx.fillStyle = `rgba(${trail},${0.8 * fade})`;
+          const fade = (1 - i / 24) * headFade;
+          ctx.fillStyle = `rgba(${trail},${fade})`;
           ctx.beginPath();
-          ctx.arc(s.x - s.vx * i * 0.6, s.y - s.vy * i * 0.6, 1.4 * (1 - i / 30), 0, Math.PI * 2);
+          ctx.arc(s.x - s.vx * i * 0.6, s.y - s.vy * i * 0.6, 2 * (1 - i / 30), 0, Math.PI * 2);
           ctx.fill();
         }
       }

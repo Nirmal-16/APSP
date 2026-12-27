@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
 import type { Media } from "@/data/media";
 import type { ResearchArea } from "@/data/research-areas";
+import { useAutoAdvance } from "@/hooks/use-auto-advance";
 import { MediaSlot } from "@/components/media/media-slot";
-import { ResearchVisual } from "@/components/research/research-visual";
 
 type Props = {
   area: ResearchArea;
@@ -16,6 +17,10 @@ type Props = {
   onClose: () => void;
 };
 
+// How long each slide stays up, in ms. Videos get longer to be watched.
+const IMAGE_TIME = 4000;
+const VIDEO_TIME = 12000;
+
 // Picture and file for a thumbnail: a photo itself, or a video's poster.
 function thumbnailOf(item: Media) {
   if (item.type === "image") return { src: item.src, id: item.src };
@@ -23,14 +28,32 @@ function thumbnailOf(item: Media) {
   return { src: undefined, id: item.model };
 }
 
-// A topic's photos and videos: the selected one large, the rest as thumbnails
-// below. Everything is shown whole, so portrait photos and charts aren't cropped.
+// A topic's photos and videos: the current one large, sliding to the next
+// automatically, with thumbnails and a pause button below. Everything is shown whole, so portrait photos and charts aren't cropped.
 function TopicMedia({ items }: Readonly<{ items: Media[] }>) {
   const [shown, setShown] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const reduceMotion = useReducedMotion();
+
+  const slideTime = items[shown].type === "image" ? IMAGE_TIME : VIDEO_TIME;
+  useAutoAdvance(() => setShown((i) => (i + 1) % items.length), playing && items.length > 1 ? slideTime : null, shown);
 
   return (
     <div>
-      <MediaSlot key={shown} media={items[shown]} className="aspect-video" fit="contain" />
+      <div className="relative aspect-video overflow-hidden rounded-3xl">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={shown}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeInOut" }}
+            className="absolute inset-0"
+          >
+            <MediaSlot media={items[shown]} className="h-full" fit="contain" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
       {items.length > 1 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="More photos and videos">
           {items.map((item, i) => {
@@ -59,6 +82,18 @@ function TopicMedia({ items }: Readonly<{ items: Media[] }>) {
               </li>
             );
           })}
+          {!reduceMotion && (
+            <li className="flex items-center">
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                className="ml-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-primary hover:text-foreground"
+              >
+                {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+            </li>
+          )}
         </ul>
       )}
     </div>
@@ -70,7 +105,7 @@ const navClass =
 
 // Popup for one focus area: visual, domain, title and description. Native
 // <dialog> gives focus trapping, Esc-to-close and a backdrop. The content only
-// mounts while open, so the video and animation don't run in the background.
+// mounts while open, so videos and the slideshow don't run in the background.
 export function ResearchTopicDialog({ area, active, dialogRef, onSelect, onClose }: Props) {
   const topic = active === null ? null : area.topics[active];
   const close = () => dialogRef.current?.close();
@@ -98,15 +133,7 @@ export function ResearchTopicDialog({ area, active, dialogRef, onSelect, onClose
           </button>
 
           {/* The key resets the media (and restarts a video) when moving between topics. */}
-          {topic.media ? (
-            <TopicMedia key={topic.name} items={[topic.media, ...(topic.gallery ?? [])]} />
-          ) : (
-            <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-surface">
-              <div className="absolute inset-0">
-                <ResearchVisual variant={area.visual} />
-              </div>
-            </div>
-          )}
+          <TopicMedia key={topic.name} items={[topic.media, ...(topic.gallery ?? [])]} />
 
           <div className="px-2 pt-6 pb-2 sm:px-2">
             <p className="text-sm font-medium text-accent">{area.title}</p>

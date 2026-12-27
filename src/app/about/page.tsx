@@ -1,6 +1,4 @@
 import { pageMetadata } from "@/lib/seo";
-import { MapPin } from "lucide-react";
-import { siteSettings } from "@/data/site-settings";
 import { about } from "@/data/about";
 import { Reveal } from "@/components/motion/reveal";
 import { PiProfile } from "@/components/about/pi-profile";
@@ -10,25 +8,8 @@ export const metadata = pageMetadata({ title: "Principal Investigator", descript
 export default function AboutPage() {
   return (
     <section>
-      <div className="site-container flex flex-col gap-20 py-24">
-        {/* Header */}
-        {/* Left-aligned on phones, where centred multi-line text looks ragged. */}
-        <Reveal className="mx-auto max-w-4xl sm:text-center">
-          <p className="text-sm font-medium text-accent">Principal Investigator</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-            {about.headline}
-          </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-pretty text-muted">{about.intro}</p>
-          <a
-            href={siteSettings.directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent/80"
-          >
-            <MapPin className="h-4 w-4" />
-            Based at IIT Madras, Chennai
-          </a>
-        </Reveal>
+      <div className="site-container pt-16 pb-24">
+        <h1 className="sr-only">Principal Investigator</h1>
 
         {/* Group Head — the Contact page's "Profile" button links to this id */}
         <section id="principal-investigator" className="scroll-mt-24">

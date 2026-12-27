@@ -22,13 +22,14 @@ import { IconMark } from "@/components/icons/icon-mark";
 import { MediaSlot } from "@/components/media/media-slot";
 import { SocialLinks } from "@/components/icons/social-icons";
 import { CopyButton } from "@/components/contact/copy-button";
+import { EmailButton } from "@/components/contact/email-button";
 
 export const metadata = pageMetadata({ title: "Contact", description: siteSettings.contact.intro, path: "/contact" });
 
 const { email, phone, address, directionsUrl, mapEmbedUrl, contact } = siteSettings;
 const { lead } = contact;
 
-const mailto = (subject: string, to = email) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 // Every contact action opens in a new tab so visitors keep this page open.
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -192,10 +193,10 @@ export default function ContactPage() {
               </div>
               {/* Own row on phones so the buttons never squeeze the name. */}
               <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-                <a href={mailto(`For ${lead.name}`, lead.email || email)} {...newTab} className={pillClass}>
+                <EmailButton address={lead.email || email} subject={`For ${lead.name}`} className={pillClass}>
                   <Mail className="h-4 w-4" />
                   Email
-                </a>
+                </EmailButton>
                 <Link href={lead.profile} {...newTab} className={pillClass}>
                   Profile <ArrowRight className="h-4 w-4" />
                 </Link>

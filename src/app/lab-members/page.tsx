@@ -21,10 +21,11 @@ const team = sorted.filter((p) => !p.alumni && p.role !== "Principal Investigato
 const collaborators = sorted.filter((p) => !p.alumni && isCollaborator(p));
 const alumni = sorted.filter((p) => p.alumni);
 
-function SectionHeading({ title, intro }: { title: string; intro: string }) {
+// `as` makes the first heading the page title.
+function SectionHeading({ title, intro, as: Heading = "h2" }: { title: string; intro: string; as?: "h1" | "h2" }) {
   return (
     <Reveal className="mb-10 sm:text-center">
-      <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h2>
+      <Heading className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</Heading>
       <p className="mt-2 text-pretty text-muted">{intro}</p>
     </Reveal>
   );
@@ -32,22 +33,10 @@ function SectionHeading({ title, intro }: { title: string; intro: string }) {
 
 export default function LabMembersPage() {
   return (
-    <div className="site-container py-24">
-      {/* Left-aligned on phones, where centred multi-line text looks ragged. */}
-      <Reveal className="mx-auto max-w-2xl sm:text-center">
-        <p className="text-sm font-medium text-accent">Lab Members</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-          The people behind the research
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">
-          Researchers and students working across plasma technologies, space propulsion and clean
-          energy. Select anyone to read more about their work.
-        </p>
-      </Reveal>
-
-      <div className="mx-auto mt-16 flex max-w-6xl flex-col gap-24">
+    <div className="site-container pt-16 pb-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-24">
         <section>
-          <SectionHeading title="Current members" intro="Scholars and students currently in the group." />
+          <SectionHeading as="h1" title="Lab Members" intro="Scholars and students currently in the group." />
           <FilterablePeopleGrid members={team}>
             <Reveal delay={(team.length % 4) * 0.06}>
               <Link
